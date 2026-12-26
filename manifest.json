@@ -1,0 +1,33 @@
+{
+  "name": "Jadualku — Edisi Cikgu",
+  "short_name": "Jadualku",
+  "description": "Jadual waktu mengajar untuk cikgu, dengan reka bentuk papan kapur. Tab Utama menunjukkan kelas sekarang dan seterusnya; tab Profil untuk edit nama, sekolah, foto, tema dan slot jadual.",
+  "lang": "ms",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1E4437",
+  "theme_color": "#1E4437",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
