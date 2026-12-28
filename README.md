@@ -16,7 +16,7 @@ Setiap minggu (Minggu 1–4, serta Minggu 5/6 jika bulan ada lebih 4 minggu) mem
 
 - **Cuba terus:** klik dua kali `index.html` (berfungsi tanpa pelayan, tetapi PWA/offline tidak aktif).
 - **Pasang di hosting:** muat naik **semua** fail dalam folder ini ke direktori akar (atau subfolder) hosting statik, kemudian buka melalui `https://`.
-- **Pasang sebagai aplikasi (PWA):** buka di Chrome/Edge/Safari → menu pelayar → *Install app* / *Add to Home Screen*. Selepas lawatan pertama, aplikasi boleh dibuka tanpa internet.
+- **Pasang sebagai aplikasi (PWA):** buka di Chrome/Edge/Safari → tab **Profil** → kad **Pasang di Telefon** → tekan **Muat turun aplikasi** (atau menu pelayar → *Install app* / *Add to Home Screen*). Di Android/desktop Chrome, butang itu terus membuka dialog pemasangan asli; di iPhone/iPad dan pelayar lain, langkah manual dipaparkan. Selepas dipasang, ikon Jadualku muncul di skrin utama dan aplikasi boleh dibuka tanpa internet.
 - **Selepas kemas kini:** pengguna lama terus mendapat versi baharu apabila online (service worker cache `jadualku-cikgu-v2` menggantikan cache lama secara automatik).
 
 ## Jadual bulanan
@@ -36,14 +36,15 @@ Setiap minggu (Minggu 1–4, serta Minggu 5/6 jika bulan ada lebih 4 minggu) mem
 
 | Saiz skrin | Susun atur |
 | --- | --- |
-| Telefon (`< 600px`) | Satu lajur penuh, navigasi dok di bawah, lembaran borang timbul dari bawah; **kelas semasa di atas sekali, kad Jadual Bulanan di bawahnya, kemudian Kelas Seterusnya**; butang minggu 3 lajur pada skrin ≤ 359px |
-| Tablet / skrin sederhana (`600–1099px`) | Satu lajur 600px di tengah, navigasi bawah; susunan sama seperti telefon (kelas → jadual bulanan → kelas seterusnya) |
+| Telefon (`< 600px`) | Satu lajur penuh, navigasi dok di bawah, lembaran borang timbul dari bawah; **kelas semasa di atas sekali, kelas seterusnya (cth. Kelas Selasa) di tengah, kad Jadual Bulanan di bawah sekali**; butang minggu 3 lajur pada skrin ≤ 359px |
+| Tablet / skrin sederhana (`600–1099px`) | Satu lajur 600px di tengah, navigasi bawah; susunan sama seperti telefon (kelas → kelas seterusnya → jadual bulanan) |
 | PC / desktop (`≥ 1100px`) | Dua lajur: kiri — papan kapur (header) + kelas semasa; kanan — kalendar bulanan di atas + buku nota (kelas seterusnya); rel navigasi melekat di kiri; borang & salin jadi modal di tengah; nota motivasi dalam kad senarai |
 
 ## Fungsi lain
 
 - **Jadual** — kelas sedang mengajar (dengan bar kemajuan) atau kelas bermula dalam X minit, kelas seterusnya, atau mesej cuti + jadual hari sekolah berikutnya (merentas minggu/bulan mengikut tarikh sebenar). Dikemas kini automatik setiap 30 saat; menukar tarikh (tengah malam) mengemas kini bulan/minggu semasa.
 - **Profil** — foto cikgu (dimampatkan 320px), nama, sekolah, 5 tema papan kapur (Hijau, Biru, Ungu, Pink, Nude), pilihan minggu sekolah (Isnin–Jumaat / Ahad–Khamis), pemilih minggu untuk diedit, tab hari bertarikh, tambah / edit / padam waktu dengan semakan ruang kosong, masa tamat selepas masa mula, dan pertindihan.
+- **Pasang di Telefon** — kad khas dalam tab Profil dengan butang **Muat turun aplikasi**: guna dialog pemasangan PWA asli bila tersedia (Chrome/Edge Android & desktop), atau papar langkah manual untuk iPhone/iPad Safari dan pelayar lain; apabila sudah dipasang, kad memaparkan status "Aplikasi sudah dipasang di telefon ini".
 - Semua data disimpan dalam pelayar peranti (`localStorage`), tiada pelayan diperlukan.
 
 ## Struktur data (`localStorage` → `jadualkelas-v1`)
