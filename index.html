@@ -522,14 +522,19 @@ nav button:not(.on):active{background:var(--soft)}
 .wktabs.compact button.cur::after{top:6px;right:6px;width:5px;height:5px}
 
 .wkdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.wd{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 1px 5px;border-radius:11px;background:var(--soft);line-height:1.15;min-width:0}
-.wd .dw{font-size:9px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--mu)}
-.wd b{font-family:var(--fd);font-size:16px;font-weight:800;color:var(--ink);line-height:1.1}
-.wd .dm{font-size:8.5px;font-weight:700;text-transform:uppercase;color:var(--mu);letter-spacing:.02em}
+/* Jalur hari boleh ditekan: .sel = hari dipilih, .today = hari ini (titik emas), .off = hari cuti */
+.wd{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:52px;padding:6px 1px 5px;border:0;border-radius:11px;background:var(--soft);color:var(--ink);line-height:1.15;min-width:0;-webkit-tap-highlight-color:transparent;transition:transform .12s,box-shadow .12s}
+.wd .dw{font-size:9px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--mu);pointer-events:none}
+.wd b{font-family:var(--fd);font-size:16px;font-weight:800;color:var(--ink);line-height:1.1;pointer-events:none}
+.wd .dm{font-size:8.5px;font-weight:700;text-transform:uppercase;color:var(--mu);letter-spacing:.02em;pointer-events:none}
 .wd.off{background:#FBF7EE;box-shadow:inset 0 0 0 1px var(--line)}
-.wd.today{background:linear-gradient(160deg,var(--ac),var(--ac2));box-shadow:0 5px 12px var(--glow);transform:rotate(-1.5deg)}
-.wd.today .dw,.wd.today .dm{color:rgba(255,251,234,.85)}
-.wd.today b{color:#FFFBEA}
+.wd.today::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px rgba(242,183,5,.28)}
+.wd.sel{background:linear-gradient(160deg,var(--ac),var(--ac2));box-shadow:0 5px 12px var(--glow);transform:rotate(-1.5deg)}
+.wd.sel .dw,.wd.sel .dm{color:rgba(255,251,234,.85)}
+.wd.sel b{color:#FFFBEA}
+.wd:active{transform:scale(.95)}
+.wd.sel:active{transform:rotate(-1.5deg) scale(.95)}
+.wd:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
 .calact{display:flex;gap:7px;align-items:stretch;margin-top:1px}
 .copy{flex:1;min-width:0;min-height:40px;border-radius:13px;border:1.5px dashed var(--ac);background:var(--soft);color:var(--ac);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;line-height:1.2}
@@ -563,10 +568,11 @@ nav button:not(.on):active{background:var(--soft)}
   .wktabs.compact{gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
   .wktabs.compact button{min-height:36px;padding:6px 4px}
   .wktabs.compact button b{font-size:12px}
-  .wd{border-radius:9px;padding:5px 0 4px}
+  .wd{min-height:46px;border-radius:9px;padding:5px 0 4px}
   .wd .dw{font-size:8px}
   .wd b{font-size:15px}
   .wd .dm{font-size:7.5px}
+  .wd.today::after{top:4px;right:4px;width:4px;height:4px}
   .copy{font-size:11.5px;gap:4px;min-height:38px}
   .copy svg{width:14px;height:14px}
   .today-btn{min-height:38px;padding:0 9px;font-size:11px}
@@ -597,6 +603,7 @@ nav button:not(.on):active{background:var(--soft)}
   .wd .dw{font-size:10.5px}
   .wd b{font-size:20px}
   .wd .dm{font-size:9.5px}
+  .wd.today::after{top:7px;right:7px;width:6px;height:6px}
   .copy{min-height:46px;font-size:14px;border-radius:15px}
   .today-btn{min-height:46px;font-size:13px;padding:0 16px;border-radius:15px}
   .days button{height:52px}
@@ -611,6 +618,7 @@ nav button:not(.on):active{background:var(--soft)}
   .copy:hover{filter:brightness(.97)}
   .today-btn:hover{background:var(--soft)}
   .monthbar .mnav:hover{background:var(--soft)}
+  .wd:not(.sel):hover{box-shadow:inset 0 0 0 2px var(--ac)}
 }
 </style>
 </head>
@@ -726,7 +734,7 @@ nav button:not(.on):active{background:var(--soft)}
         <button type="button" class="mnav" id="nextM" aria-label="Bulan seterusnya">›</button>
       </div>
       <div class="wktabs" id="weekBtns" role="tablist" aria-label="Pilih minggu"></div>
-      <div class="wkdays" id="weekDates" aria-label="Tarikh hari bagi minggu dipilih"></div>
+      <div class="wkdays" id="weekDates" role="group" aria-label="Pilih hari — tekan hari untuk lihat jadualnya"></div>
       <div class="calact">
         <button type="button" class="copy" id="copyBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
@@ -965,7 +973,8 @@ const mingguSlot=s=>{const w=Math.floor(+s.w);return w>=1&&w<=6?w:1};
 
 const now0=new Date();
 let tab='utama',viewY=now0.getFullYear(),viewM=now0.getMonth(),weekSel=mingguTarikh(now0);
-let hariP=sekolah(now0.getDay())?now0.getDay():SEK()[0],editId=null,padamId=null,hariLepas=now0.toDateString();
+/* hariP = hari dipilih dalam Profil (hari sekolah sahaja); hariU = hari ditekan pada jalur tarikh di tab Jadual (boleh hari cuti). */
+let hariP=sekolah(now0.getDay())?now0.getDay():SEK()[0],hariU=now0.getDay(),editId=null,padamId=null,hariLepas=now0.toDateString();
 const bilMinggu=()=>maklumatBulan(viewY,viewM).bil;
 const mingguIni=()=>{const n=new Date();return (n.getFullYear()===viewY&&n.getMonth()===viewM)?mingguTarikh(n):0};
 
@@ -1011,8 +1020,8 @@ function kalender(){
  $('weekBtns').innerHTML=weekTabsHTML(weekSel,false);
  $('weekBtnsP').innerHTML=weekTabsHTML(weekSel,true);
  const td=tarikhSah(new Date());
- $('weekDates').innerHTML=Array.from({length:7},(_,i)=>{const h=(i+1)%7,d=tarikhMinggu(viewY,viewM,weekSel,h),ini=d.getTime()===td.getTime();
-  return '<div class="wd'+(ini?' today':'')+(sekolah(h)?'':' off')+'" title="'+esc(tglPenuh(d))+'"><span class="dw">'+PENDEK[h]+'</span><b>'+d.getDate()+'</b><span class="dm">'+BULAN[d.getMonth()]+'</span></div>'}).join('');
+ $('weekDates').innerHTML=Array.from({length:7},(_,i)=>{const h=(i+1)%7,d=tarikhMinggu(viewY,viewM,weekSel,h),ini=d.getTime()===td.getTime(),sel=h===hariU;
+  return '<button type="button" data-h="'+h+'" class="wd'+(sel?' sel':'')+(ini?' today':'')+(sekolah(h)?'':' off')+'" aria-pressed="'+sel+'" aria-label="'+HARI[h]+', '+d.getDate()+' '+BULAN_P[d.getMonth()]+' '+d.getFullYear()+(ini?' (hari ini)':'')+'" title="Lihat jadual · '+esc(tglPenuh(d))+'"><span class="dw">'+PENDEK[h]+'</span><b>'+d.getDate()+'</b><span class="dm">'+BULAN[d.getMonth()]+'</span></button>'}).join('');
 }
 
 function baris(s,edit){const j=jenis(s.sub),w=WARNA[j];
@@ -1045,10 +1054,10 @@ function cariKelasSeterusnya(from){
 function utama(){
  const now=new Date(),m=now.getHours()*60+now.getMinutes(),h=now.getDay();
  const bil=bilMinggu();if(weekSel>bil)weekSel=bil;
- const isCur=mingguIni()===weekSel;
+ const isCur=mingguIni()===weekSel,hariIni=isCur&&hariU===h;
  let hero='',rows=[],title='Kelas Seterusnya',chip='';
- if(isCur){
-  /* Minggu semasa (ikut tarikh hari ini): kelas sedang mengajar & seterusnya secara langsung */
+ if(hariIni){
+  /* Hari ini (minggu semasa): kelas sedang mengajar & seterusnya secara langsung */
   const tgl=tglPenuh(now);
   const senarai=sekolah(h)?susun(weekSel,h).filter(s=>min(s.tamat)>m):[];
   if(senarai.length){
@@ -1064,23 +1073,27 @@ function utama(){
    const k=cuti?'HARI CUTI':'JADUAL LAPANG';
    const judul=cuti?'Hari ini cuti, cikgu!':adaTadi?'Kelas hari ini dah selesai!':'Tiada kelas dijadualkan';
    /* Jika minggu ini belum ada jadual, beri panduan supaya cikgu tidak menyangka jadual lama hilang. */
-   const sub=cuti?'Nikmati hari rehat anda.':adaTadi?'Rehat dulu, cikgu.':adaMingguIni?'Tiada kelas untuk hari ini. Semak hari lain di tab Profil.':(adaLain?'Minggu '+weekSel+' belum ada jadual — salin dari minggu lain atau pilih minggu di kalendar.':'Minggu '+weekSel+' belum ada jadual — tambah waktu di tab Profil.');
+   const sub=cuti?'Nikmati hari rehat anda.':adaTadi?'Rehat dulu, cikgu.':adaMingguIni?'Tiada kelas untuk hari ini. Tekan hari lain di kalendar.':(adaLain?'Minggu '+weekSel+' belum ada jadual — salin dari minggu lain atau pilih minggu di kalendar.':'Minggu '+weekSel+' belum ada jadual — tambah waktu di tab Profil.');
    hero=restHTML(tgl,k,cuti,judul,sub);
    if(jumpa){rows=jumpa.rows;title='Kelas '+HARI[jumpa.d.getDay()];chip=rows.length+' kelas';}
   }
  }else{
-  /* Pratonton minggu lain: tunjuk jadual minggu yang dipilih untuk hari yang sama (atau hari sekolah terdekat) */
-  let hp=h;for(let i=0;i<7&&!sekolah(hp);i++)hp=(hp+1)%7;
-  const tgl=tglPenuh(tarikhMinggu(viewY,viewM,weekSel,hp));
-  const l=sekolah(hp)?susun(weekSel,hp):[];
+  /* Hari lain (ditekan pada jalur tarikh) atau minggu lain: tunjuk jadual hari itu dengan tarikh sebenar */
+  const tgl=tglPenuh(tarikhMinggu(viewY,viewM,weekSel,hariU));
+  const l=sekolah(hariU)?susun(weekSel,hariU):[];
+  const label='MINGGU '+weekSel;
   if(l.length){
    const s=l[0],j=jenis(s.sub);
    rows=l.slice(1);
+   title='Kelas '+HARI[hariU];
    if(rows.length)chip=rows.length+' kelas lagi';
-   hero=heroHTML(tgl,'MINGGU '+weekSel,' off',s,j,false,0);
+   hero=heroHTML(tgl,label,' off',s,j,false,0);
   }else{
-   const cuti=!sekolah(hp);
-   hero=restHTML(tgl,'MINGGU '+weekSel,cuti,cuti?'Hari cuti, cikgu!':'Tiada kelas dijadualkan',cuti?'Tiada kelas pada hari cuti.':'Jadual Minggu '+weekSel+' kosong untuk '+HARI[hp]+'.');
+   const cuti=!sekolah(hariU);
+   const adaMingguIni=S.slot.some(s=>mingguSlot(s)===weekSel),adaLain=S.slot.some(s=>mingguSlot(s)!==weekSel);
+   const judul=cuti?'Hari cuti, cikgu!':'Tiada kelas dijadualkan';
+   const sub=cuti?'Tiada kelas pada hari cuti.':(adaMingguIni?'Tiada kelas untuk '+HARI[hariU]+' ini.':(adaLain?'Minggu '+weekSel+' belum ada jadual — salin dari minggu lain atau pilih minggu di kalendar.':'Minggu '+weekSel+' belum ada jadual — tambah waktu di tab Profil.'));
+   hero=restHTML(tgl,label,cuti,judul,sub);
   }
  }
  $('heroBoard').innerHTML=hero;
@@ -1123,13 +1136,19 @@ $('tabP').addEventListener('click',()=>{tab='profil';lukis();anim();scrollTo(0,0
 $('inNama').addEventListener('input',e=>{S.nama=e.target.value.trim();simpan();kepala()});
 $('inSek').addEventListener('input',e=>{S.sek=e.target.value.trim();simpan();kepala()});
 $('sw').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tema=b.dataset.t;simpan();lukis();anim()});
-$('wk').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b.dataset.w===(S.minggu||'isn'))return;S.minggu=b.dataset.w;if(!sekolah(hariP))hariP=SEK()[0];simpan();lukis();toast(S.minggu==='ahd'?'Minggu sekolah: Ahad – Khamis':'Minggu sekolah: Isnin – Jumaat')});
-$('days').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;hariP=+b.dataset.h;profil()});
+$('wk').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b.dataset.w===(S.minggu||'isn'))return;S.minggu=b.dataset.w;if(!sekolah(hariP))hariP=SEK()[0];if(!sekolah(hariU))hariU=hariP;simpan();lukis();toast(S.minggu==='ahd'?'Minggu sekolah: Ahad – Khamis':'Minggu sekolah: Isnin – Jumaat')});
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;hariP=+b.dataset.h;hariU=hariP;profil()});
+/* Tekan hari (Selasa, Rabu, Khamis ...) pada jalur tarikh di tab Jadual */
+$('weekDates').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const hu=+b.dataset.h;if(!(hu>=0&&hu<=6)||hu===hariU)return;hariU=hu;if(sekolah(hu))hariP=hu;lukis();
+ /* If activated by keyboard (Enter/Space), return focus to the newly rendered day button. */
+ if(e.detail===0){const nb=document.querySelector('#weekDates .wd[data-h="'+hu+'"]');if(nb)nb.focus()}});
 
 /* ===== Navigasi bulan / tahun / minggu ===== */
 function pilihBulan(){
- const n=new Date();
- weekSel=(n.getFullYear()===viewY&&n.getMonth()===viewM)?mingguTarikh(n):1;
+ const n=new Date(),semasa=n.getFullYear()===viewY&&n.getMonth()===viewM;
+ weekSel=semasa?mingguTarikh(n):1;
+ /* Bulan semasa: kembali ke paparan langsung hari ini. Bulan lain: kekalkan hari yang dipilih untuk pratonton. */
+ if(semasa)hariU=n.getDay();
  if(!sekolah(hariP))hariP=SEK()[0];
  lukis();
 }
@@ -1139,14 +1158,18 @@ $('prevM').addEventListener('click',()=>{const d=new Date(viewY,viewM-1,1);viewY
 $('nextM').addEventListener('click',()=>{const d=new Date(viewY,viewM+1,1);viewY=d.getFullYear();viewM=d.getMonth();pilihBulan()});
 function klikMinggu(e){
  const b=e.target.closest('[data-mg]');if(!b)return;
- const w=+b.dataset.mg;if(w===weekSel||!(w>=1&&w<=bilMinggu()))return;
+ const w=+b.dataset.mg;if(!(w>=1&&w<=bilMinggu()))return;
+ const n=new Date(),kini=mingguIni();
+ if(w===weekSel&&w!==kini)return;
+ /* Memilih minggu semasa (atau menekan semula tabnya) memulihkan paparan langsung hari ini. */
+ if(w===kini){hariU=n.getDay();if(sekolah(hariU))hariP=hariU}
  weekSel=w;if(!sekolah(hariP))hariP=SEK()[0];lukis();
 }
 $('weekBtns').addEventListener('click',klikMinggu);
 $('weekBtnsP').addEventListener('click',klikMinggu);
 $('todayBtn').addEventListener('click',()=>{
  const n=new Date();viewY=n.getFullYear();viewM=n.getMonth();weekSel=mingguTarikh(n);
- hariP=sekolah(n.getDay())?n.getDay():SEK()[0];lukis();
+ hariP=sekolah(n.getDay())?n.getDay():SEK()[0];hariU=n.getDay();lukis();
  toast('Kembali ke minggu semasa');
 });
 
@@ -1207,7 +1230,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
  const tindih=S.slot.find(s=>s.id!==editId&&mingguSlot(s)===weekSel&&s.hari===d.hari&&min(d.mula)<min(s.tamat)&&min(s.mula)<min(d.tamat));
  if(tindih){$('fErr').textContent='Bertindih dengan '+tindih.sub+' ('+jam(tindih.mula)+').';return}
  if(editId)Object.assign(S.slot.find(s=>s.id===editId),d);else S.slot.push({id:++S.nid,w:weekSel,...d});
- hariP=d.hari;simpan();tutup();profil();toast(editId?'Waktu dikemas kini':'Waktu ditambah')});
+ hariP=d.hari;hariU=d.hari;simpan();tutup();profil();toast(editId?'Waktu dikemas kini':'Waktu ditambah')});
 
 lukis();
 const sp=$('splash'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1216,7 +1239,7 @@ setInterval(()=>{
  const n=new Date(),kunci=n.toDateString();
  if(kunci!==hariLepas){
   hariLepas=kunci;viewY=n.getFullYear();viewM=n.getMonth();weekSel=mingguTarikh(n);
-  hariP=sekolah(n.getDay())?n.getDay():SEK()[0];lukis();
+  hariP=sekolah(n.getDay())?n.getDay():SEK()[0];hariU=n.getDay();lukis();
  }else if(tab==='utama')utama();
 },30000);
 
