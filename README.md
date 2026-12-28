@@ -1,7 +1,7 @@
 # Jadualku — Edisi Cikgu
 
-Aplikasi jadual waktu mengajar untuk cikgu, bertema **papan kapur + buku rekod cikgu**.
-Versi ini ialah reka bentuk baharu (bukan salinan 100% versi asal) tetapi mengekalkan semua fungsi dan data `localStorage` sedia ada (`jadualkelas-v1`).
+Aplikasi jadual waktu mengajar **bulanan** untuk cikgu, bertema **papan kapur + buku rekod cikgu**.
+Setiap minggu (Minggu 1–4, serta Minggu 5/6 jika bulan ada lebih 4 minggu) mempunyai jadual sendiri dengan tarikh sebenar. Data disimpan dalam `localStorage` (`jadualkelas-v1`) dan serasi dengan data versi lama.
 
 ## Fail
 
@@ -17,18 +17,49 @@ Versi ini ialah reka bentuk baharu (bukan salinan 100% versi asal) tetapi mengek
 - **Cuba terus:** klik dua kali `index.html` (berfungsi tanpa pelayan, tetapi PWA/offline tidak aktif).
 - **Pasang di hosting:** muat naik **semua** fail dalam folder ini ke direktori akar (atau subfolder) hosting statik, kemudian buka melalui `https://`.
 - **Pasang sebagai aplikasi (PWA):** buka di Chrome/Edge/Safari → menu pelayar → *Install app* / *Add to Home Screen*. Selepas lawatan pertama, aplikasi boleh dibuka tanpa internet.
+- **Selepas kemas kini:** pengguna lama terus mendapat versi baharu apabila online (service worker cache `jadualku-cikgu-v2` menggantikan cache lama secara automatik).
+
+## Jadual bulanan
+
+- **Kalendar minggu** — pilih bulan, tahun (atau anak panah ‹ ›), dan Minggu 1–4. Butang **Minggu 5** dan **Minggu 6** muncul secara automatik bagi bulan yang mempunyai 5 atau 6 minggu (contoh: Disember 2026 ada 5 minggu; November 2026 ada 6 minggu).
+- **Peraturan minggu** — seminggu bermula **Isnin**. **Minggu 1** ialah minggu yang mengandungi **1 haribulan**. Setiap minggu memaparkan julat tarikh dan jalur 7 hari dengan tarikh sebenar (contoh: `30 Nov – 6 Dis`).
+- **Buka minggu semasa automatik** — berdasarkan tarikh hari ini. Butang **Hari ini** membawa kembali ke bulan dan minggu semasa.
+- **Setiap minggu berasingan** — tambah, edit atau padam waktu pada sesuatu minggu tidak mengubah minggu lain. Pertindihan masa disemak dalam minggu yang sama sahaja.
+- **Kelas semasa & seterusnya** — kad papan kapur mengikut jadual **minggu semasa**. Jika minggu lain dipilih, ia menjadi pratonton (label `MINGGU X`) untuk hari yang sama dengan tarikh sebenar minggu tersebut.
+- **Salin dari minggu lain** — butang pada kad kalendar menyalin semua waktu dari satu minggu ke minggu yang sedang dipilih (minggu destinasi diganti, bukan berganda).
+- **Tarikh sebenar di Profil** — tab hari (contoh: `Isn 21 Dis`) dan pilihan hari dalam borang turut memaparkan tarikh bagi minggu yang dipilih.
+- **Migrasi data lama** — jadual versi lama (tanpa nombor minggu) dipindahkan secara automatik ke **Minggu 1** tanpa kehilangan data. Minggu lain bermula kosong; gunakan **Salin dari minggu lain** untuk menyalin jadual ke minggu tersebut.
 
 ## Susun atur responsif (telefon & PC)
 
 | Saiz skrin | Susun atur |
 | --- | --- |
-| Telefon (`< 600px`) | Satu lajur penuh, navigasi dok di bawah, lembaran borang timbul dari bawah |
+| Telefon (`< 600px`) | Satu lajur penuh, navigasi dok di bawah, lembaran borang timbul dari bawah; kad kalendar di atas kad kelas semasa; butang minggu 3 lajur pada skrin ≤ 359px |
 | Tablet / skrin sederhana (`600–1099px`) | Satu lajur 600px di tengah, navigasi bawah |
-| PC / desktop (`≥ 1100px`) | Dua lajur: papan kapur (header + kelas semasa) di kiri, buku nota (kelas seterusnya) di kanan; rel navigasi melekat di kiri; borang jadi modal di tengah; nota motivasi dalam kad senarai |
+| PC / desktop (`≥ 1100px`) | Dua lajur: kiri — papan kapur (header) + kelas semasa; kanan — kalendar bulanan di atas + buku nota (kelas seterusnya); rel navigasi melekat di kiri; borang & salin jadi modal di tengah; nota motivasi dalam kad senarai |
 
-## Fungsi
+## Fungsi lain
 
-- **Jadual** — memaparkan kelas sedang mengajar (dengan bar kemajuan), kelas seterusnya, atau mesej cuti + jadual hari sekolah berikutnya. Dikemas kini automatik setiap 30 saat.
-- **Profil** — foto cikgu (dimampatkan 320px), nama, sekolah, 5 tema papan kapur (Hijau, Biru, Ungu, Pink, Nude), pilihan minggu sekolah (Isnin–Jumaat / Ahad–Khamis).
-- **Jadual Saya** — tab hari, tambah / edit / padam waktu dengan semakan ruang kosong, masa tamat selepas masa mula, dan pertindihan.
+- **Jadual** — kelas sedang mengajar (dengan bar kemajuan) atau kelas bermula dalam X minit, kelas seterusnya, atau mesej cuti + jadual hari sekolah berikutnya (merentas minggu/bulan mengikut tarikh sebenar). Dikemas kini automatik setiap 30 saat; menukar tarikh (tengah malam) mengemas kini bulan/minggu semasa.
+- **Profil** — foto cikgu (dimampatkan 320px), nama, sekolah, 5 tema papan kapur (Hijau, Biru, Ungu, Pink, Nude), pilihan minggu sekolah (Isnin–Jumaat / Ahad–Khamis), pemilih minggu untuk diedit, tab hari bertarikh, tambah / edit / padam waktu dengan semakan ruang kosong, masa tamat selepas masa mula, dan pertindihan.
 - Semua data disimpan dalam pelayar peranti (`localStorage`), tiada pelayan diperlukan.
+
+## Struktur data (`localStorage` → `jadualkelas-v1`)
+
+```json
+{
+  "nama": "Cikgu Ikhwan",
+  "sek": "SK [Nama Sekolah]",
+  "foto": "",
+  "tema": "hijau",
+  "nid": 100,
+  "minggu": "isn",
+  "slot": [
+    { "id": 1, "w": 1, "hari": 1, "mula": "07:30", "tamat": "08:30", "sub": "Matematik", "kel": "4 Bestari" }
+  ]
+}
+```
+
+- `w` — nombor minggu (1–6); slot lama tanpa `w` dianggap Minggu 1 dan disimpan semula secara automatik.
+- `hari` — `0` Ahad … `6` Sabtu; `minggu` — `isn` (Isnin–Jumaat) atau `ahd` (Ahad–Khamis).
+- `tema` tidak dikenali → `hijau`; medan lama yang hilang menggunakan nilai lalai (`Cikgu`, `isn`).

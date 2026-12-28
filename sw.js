@@ -1,4 +1,4 @@
-const CACHE = 'jadualku-cikgu-v1';
+const CACHE = 'jadualku-cikgu-v2';
 const FONT_CACHE = 'jadualku-cikgu-fonts-v1';
 const ASSETS = [
   './',

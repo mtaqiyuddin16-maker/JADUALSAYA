@@ -1,7 +1,7 @@
 {
   "name": "Jadualku — Edisi Cikgu",
   "short_name": "Jadualku",
-  "description": "Jadual waktu mengajar untuk cikgu, dengan reka bentuk papan kapur. Tab Utama menunjukkan kelas sekarang dan seterusnya; tab Profil untuk edit nama, sekolah, foto, tema dan slot jadual.",
+  "description": "Jadual waktu mengajar bulanan untuk cikgu, dengan reka bentuk papan kapur. Setiap minggu ada jadual sendiri, tarikh sebenar, kelas sekarang dan seterusnya; tab Profil untuk edit nama, sekolah, foto, tema dan slot jadual.",
   "lang": "ms",
   "dir": "ltr",
   "start_url": "./",
