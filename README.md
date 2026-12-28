@@ -36,8 +36,8 @@ Setiap minggu (Minggu 1–4, serta Minggu 5/6 jika bulan ada lebih 4 minggu) mem
 
 | Saiz skrin | Susun atur |
 | --- | --- |
-| Telefon (`< 600px`) | Satu lajur penuh, navigasi dok di bawah, lembaran borang timbul dari bawah; kad kalendar di atas kad kelas semasa; butang minggu 3 lajur pada skrin ≤ 359px |
-| Tablet / skrin sederhana (`600–1099px`) | Satu lajur 600px di tengah, navigasi bawah |
+| Telefon (`< 600px`) | Satu lajur penuh, navigasi dok di bawah, lembaran borang timbul dari bawah; **kelas semasa di atas sekali, kad Jadual Bulanan di bawahnya, kemudian Kelas Seterusnya**; butang minggu 3 lajur pada skrin ≤ 359px |
+| Tablet / skrin sederhana (`600–1099px`) | Satu lajur 600px di tengah, navigasi bawah; susunan sama seperti telefon (kelas → jadual bulanan → kelas seterusnya) |
 | PC / desktop (`≥ 1100px`) | Dua lajur: kiri — papan kapur (header) + kelas semasa; kanan — kalendar bulanan di atas + buku nota (kelas seterusnya); rel navigasi melekat di kiri; borang & salin jadi modal di tengah; nota motivasi dalam kad senarai |
 
 ## Fungsi lain

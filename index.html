@@ -719,6 +719,11 @@ nav button:not(.on):active{background:var(--soft)}
 
   <!-- ===== TAB JADUAL ===== -->
   <main id="vUtama">
+    <!-- Telefon/tablet: kelas semasa dahulu, kemudian jadual bulanan, kemudian kelas seterusnya.
+         Desktop (>=1100px): #calCard & #listCard diletakkan ke lajur kanan melalui grid-area. -->
+    <section class="boardcard" aria-label="Kelas semasa">
+      <div id="heroBoard"></div>
+    </section>
     <section class="card cal" id="calCard" aria-label="Kalendar jadual bulanan">
       <div class="ct">
         <span class="ci" aria-hidden="true">
@@ -742,9 +747,6 @@ nav button:not(.on):active{background:var(--soft)}
         </button>
         <button type="button" class="today-btn" id="todayBtn">Hari ini</button>
       </div>
-    </section>
-    <section class="boardcard" aria-label="Kelas semasa">
-      <div id="heroBoard"></div>
     </section>
     <section class="card nb" id="listCard">
       <div class="nb-holes" aria-hidden="true"></div>
